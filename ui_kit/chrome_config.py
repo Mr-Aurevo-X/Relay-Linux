@@ -4,7 +4,7 @@ from pathlib import Path
 from ui_kit.donation_urls import DONATE_DISCORD, DONATE_PAYPAL, DONATE_REVOLUT
 
 APP_NAME = "Relay"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 CONFIG_APP_ID = "linux-flatpak-relay"
 UI_LANGUAGE = "fr"
 

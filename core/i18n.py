@@ -3,13 +3,18 @@ from __future__ import annotations
 from suite_common.i18n_base import set_language as _set, language as _lang, t as _t
 
 _STRINGS: dict[str, dict[str, str]] = {
-    "page_main": {"fr": "Accueil", "en": "Home"},
-    "page_extract": {"fr": "Extraire", "en": "Extract"},
     "page_sync": {"fr": "Synchroniser", "en": "Sync"},
-    "page_hub": {"fr": "Hub", "en": "Hub"},
-    "page_saves": {"fr": "Sauvegardes", "en": "Saves"},
-    "page_mods": {"fr": "Mods", "en": "Mods"},
-
+    "profile_label": {"fr": "Profil", "en": "Profile"},
+    "source_label": {"fr": "Source", "en": "Source"},
+    "dest_label": {"fr": "Destination", "en": "Destination"},
+    "browse": {"fr": "Parcourir", "en": "Browse"},
+    "opt_archive": {"fr": "Récursif (-a)", "en": "Recursive (-a)"},
+    "opt_delete": {"fr": "Supprimer les fichiers en trop (--delete)", "en": "Delete extraneous (--delete)"},
+    "opt_dry_run": {"fr": "Simulation (--dry-run)", "en": "Dry run (--dry-run)"},
+    "save_profile": {"fr": "Enregistrer le profil", "en": "Save profile"},
+    "run_sync": {"fr": "Lancer rsync", "en": "Run rsync"},
+    "profile_saved": {"fr": "Profil enregistré.", "en": "Profile saved."},
+    "need_paths": {"fr": "Choisissez source et destination.", "en": "Pick source and destination."},
 }
 
 
