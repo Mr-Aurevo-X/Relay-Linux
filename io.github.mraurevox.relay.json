@@ -1,0 +1,43 @@
+{
+  "app-id": "io.github.mraurevox.relay",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "49",
+  "sdk": "org.gnome.Sdk",
+  "command": "mraurevox-relay",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--filesystem=xdg-config/Mr-Aurevo-X:create",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "modules": [
+    {
+      "name": "relay",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -d ${FLATPAK_DEST}/share/relay ${FLATPAK_DEST}/share/suite_common",
+        "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/relay/",
+        "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
+        "install -Dm755 packaging/flatpak/mraurevox-relay.in ${FLATPAK_DEST}/bin/mraurevox-relay",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.relay.desktop",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.relay.metainfo.xml",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.relay.png"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "."
+        },
+        {
+          "type": "dir",
+          "path": "../../infra/suite_common",
+          "dest": "suite_common"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Relay
+Comment=Rsync profile GUI
+Exec=mraurevox-relay
+Icon=io.github.mraurevox.relay
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=true
