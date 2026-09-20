@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-export PYTHONPATH="/app/share/relay:/app/share/suite_common${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="/app/share/relay:/app/share${PYTHONPATH:+:$PYTHONPATH}"
 cd /app/share/relay
 exec python3 /app/share/relay/main.py "$@"

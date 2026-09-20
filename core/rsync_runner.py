@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from __future__ import annotations
 
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -65,4 +64,4 @@ def has_rsync() -> bool:
         rsync_binary()
     except FileNotFoundError:
         return False
-    return shutil.which(rsync_binary()) is not None or Path("/app/bin/rsync").is_file()
+    return True

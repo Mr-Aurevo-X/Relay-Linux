@@ -24,6 +24,16 @@ class SyncPage(Gtk.Box):
         self.set_margin_start(12)
         self.set_margin_end(12)
 
+        intro = Gtk.Label(label=i18n.t("sync_intro"))
+        intro.set_wrap(True)
+        intro.set_xalign(0)
+        self.append(intro)
+        howto = Gtk.Label(label=i18n.t("sync_howto"))
+        howto.set_wrap(True)
+        howto.set_xalign(0)
+        howto.add_css_class("dim-label")
+        self.append(howto)
+
         profile_row = Adw.ActionRow(title=i18n.t("profile_label"))
         self._profile_dropdown = Gtk.DropDown.new_from_strings([p["name"] for p in self._profiles])
         self._profile_dropdown.connect("notify::selected", self._on_profile_changed)
@@ -118,7 +128,10 @@ class SyncPage(Gtk.Box):
         profile = self._current_profile()
         source = Path(str(profile.get("source") or ""))
         dest = Path(str(profile.get("destination") or ""))
-        if not source.is_dir() or not dest.is_dir():
+        if not source.is_dir():
+            self._append_log(i18n.t("need_paths"))
+            return
+        if dest.exists() and not dest.is_dir():
             self._append_log(i18n.t("need_paths"))
             return
 

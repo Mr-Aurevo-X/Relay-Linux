@@ -4,6 +4,14 @@ from suite_common.i18n_base import set_language as _set, language as _lang, t as
 
 _STRINGS: dict[str, dict[str, str]] = {
     "page_sync": {"fr": "Synchroniser", "en": "Sync"},
+    "sync_intro": {
+        "fr": "Relay copie des dossiers avec rsync — utile pour sauvegarder saves, mods, configs ou synchroniser un dossier vers un SSD/NAS. Ce n'est pas lié à Steam directement.",
+        "en": "Relay copies folders with rsync — useful to backup saves, mods, configs, or sync a folder to SSD/NAS. Not tied to Steam directly.",
+    },
+    "sync_howto": {
+        "fr": "Choisis un profil, définis source et destination, puis « Lancer rsync ». Exemple : ~/Saves → /run/media/…/Backup/Saves. Utilise « Simulation » pour tester sans écrire.",
+        "en": "Pick a profile, set source and destination, then Run rsync. Example: ~/Saves → /run/media/…/Backup/Saves. Use Dry run to test without writing.",
+    },
     "profile_label": {"fr": "Profil", "en": "Profile"},
     "source_label": {"fr": "Source", "en": "Source"},
     "dest_label": {"fr": "Destination", "en": "Destination"},
@@ -29,7 +37,7 @@ def language() -> str:
 def t(key: str, **kwargs: object) -> str:
     code = _lang()
     entry = _STRINGS.get(key, {})
-    if key in entry:
+    if entry:
         text = entry.get(code) or entry.get("fr") or key
         return text.format(**kwargs) if kwargs else text
     return _t(key, **kwargs)
