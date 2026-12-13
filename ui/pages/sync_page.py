@@ -9,8 +9,8 @@ from gi.repository import Adw, GLib, Gtk
 
 from core import i18n
 from core.profiles import load_profiles, save_profiles
-from core.rsync_runner import run_rsync
-from suite_common.compat import select_folder
+from core.rsync_runner import run_rsync, validate_paths
+from suite_common.compat import confirm_destructive, select_folder
 
 
 class SyncPage(Gtk.Box):
@@ -126,27 +126,44 @@ class SyncPage(Gtk.Box):
 
     def _run_sync(self, _btn: Gtk.Button) -> None:
         profile = self._current_profile()
-        source = Path(str(profile.get("source") or ""))
-        dest = Path(str(profile.get("destination") or ""))
-        if not source.is_dir():
+        source_raw = str(profile.get("source") or "").strip()
+        dest_raw = str(profile.get("destination") or "").strip()
+        if not source_raw or not dest_raw:
             self._append_log(i18n.t("need_paths"))
             return
-        if dest.exists() and not dest.is_dir():
+        source = Path(source_raw)
+        dest = Path(dest_raw)
+        if not source.is_dir() or (dest.exists() and not dest.is_dir()):
             self._append_log(i18n.t("need_paths"))
             return
+        # Read GTK state on the main thread, never from the worker.
+        archive = self._archive_switch.get_active()
+        delete = self._delete_switch.get_active()
+        dry_run = self._dry_switch.get_active()
+        try:
+            validate_paths(source, dest, delete=delete)
+        except ValueError as exc:
+            self._append_log(i18n.t("error", message=str(exc)))
+            return
+        if delete and not dry_run:
+            confirm_destructive(
+                self._window,
+                i18n.t("confirm_delete_title"),
+                i18n.t("confirm_delete_body", source=str(source), dest=str(dest)),
+                i18n.t("confirm_delete_btn"),
+                lambda: self._start_sync(source, dest, archive, delete, dry_run),
+                cancel_label=i18n.t("cancel"),
+            )
+            return
+        self._start_sync(source, dest, archive, delete, dry_run)
 
+    def _start_sync(self, source: Path, dest: Path, archive: bool, delete: bool, dry_run: bool) -> None:
         def work() -> None:
             try:
-                code, output = run_rsync(
-                    source,
-                    dest,
-                    archive=self._archive_switch.get_active(),
-                    delete=self._delete_switch.get_active(),
-                    dry_run=self._dry_switch.get_active(),
-                )
+                code, output = run_rsync(source, dest, archive=archive, delete=delete, dry_run=dry_run)
                 GLib.idle_add(self._append_log, output or f"exit {code}")
             except Exception as exc:  # noqa: BLE001
-                GLib.idle_add(self._append_log, str(exc))
+                GLib.idle_add(self._append_log, i18n.t("error", message=str(exc)))
 
         threading.Thread(target=work, daemon=True).start()
 

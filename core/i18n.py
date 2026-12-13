@@ -23,6 +23,14 @@ _STRINGS: dict[str, dict[str, str]] = {
     "run_sync": {"fr": "Lancer rsync", "en": "Run rsync"},
     "profile_saved": {"fr": "Profil enregistré.", "en": "Profile saved."},
     "need_paths": {"fr": "Choisissez source et destination.", "en": "Pick source and destination."},
+    "cancel": {"fr": "Annuler", "en": "Cancel"},
+    "confirm_delete_title": {"fr": "Synchroniser avec --delete ?", "en": "Sync with --delete?"},
+    "confirm_delete_body": {
+        "fr": "Tout fichier présent dans\n{dest}\net absent de\n{source}\nsera supprimé définitivement. Conseil : lancez d'abord un essai à blanc (dry-run).",
+        "en": "Every file in\n{dest}\nthat is not in\n{source}\nwill be permanently deleted. Tip: run a dry-run first.",
+    },
+    "confirm_delete_btn": {"fr": "Synchroniser et supprimer", "en": "Sync and delete"},
+    "error": {"fr": "Erreur : {message}", "en": "Error: {message}"},
 }
 
 
