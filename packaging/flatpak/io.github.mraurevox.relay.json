@@ -41,7 +41,10 @@
         "install -Dm755 packaging/flatpak/mraurevox-relay.in ${FLATPAK_DEST}/bin/mraurevox-relay",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.relay.desktop",
         "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.relay.metainfo.xml",
-        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.relay.png"
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.relay.png",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github.mraurevox.relay.png",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github.mraurevox.relay.png",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.relay.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.mraurevox.relay.svg"
       ],
       "sources": [
         {
