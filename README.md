@@ -1,5 +1,7 @@
 # Relay
 
+> **Beta** — this app is still in beta: expect bugs and changes. Please report issues.
+
 Save and run rsync profiles from a simple window.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Relay-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Relay-Linux/releases)
