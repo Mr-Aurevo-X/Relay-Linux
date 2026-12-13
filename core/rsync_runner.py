@@ -5,28 +5,18 @@ import shutil
 import subprocess
 from pathlib import Path
 
-_HOST_FLATPAK_SPAWN = Path("/usr/bin/flatpak-spawn")
-
-
 class UnsafeSyncError(ValueError):
     """Raised when a source/destination pair could destroy data (overlap, --delete on / or ~)."""
 
 
-def _inside_flatpak() -> bool:
-    return Path("/.flatpak-info").exists()
-
-
 def rsync_binary() -> list[str]:
-    """argv prefix to run rsync: bundled, local, or (inside Flatpak) the host's rsync."""
+    """argv prefix to run rsync (the Flatpak bundles it as /app/bin/rsync)."""
     for candidate in ("/app/bin/rsync", "/usr/bin/rsync"):
         if Path(candidate).is_file():
             return [candidate]
     found = shutil.which("rsync")
     if found:
         return [found]
-    if _inside_flatpak() and _HOST_FLATPAK_SPAWN.is_file():
-        # The GNOME runtime ships no rsync: use the host's (needs org.freedesktop.Flatpak).
-        return [str(_HOST_FLATPAK_SPAWN), "--host", "rsync"]
     raise FileNotFoundError("rsync not found")
 
 
