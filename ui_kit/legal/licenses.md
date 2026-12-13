@@ -1,5 +1,7 @@
 # Licences
 
-- Application : GPL-3.0-or-later
+- Application : GPL-3.0-or-later (texte complet : fichier LICENSE du dépôt linux-flatpak-suite, https://www.gnu.org/licenses/gpl-3.0.html)
 - Uni-UI kit : GPL-3.0-or-later
-- GNOME Platform (Flatpak runtime) : voir Flathub
+- rsync 3.4.1 (inclus dans le Flatpak) : GPL-3.0-or-later
+- GNOME Platform 51 (runtime Flatpak, non inclus) : licences propres, voir Flathub
+- Marques « Mr-Aurevo-X » et noms d'apps : non couverts par la GPL (TRADEMARK.md)
