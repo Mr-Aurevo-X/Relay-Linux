@@ -4,4 +4,4 @@
 - Uni-UI kit : GPL-3.0-or-later
 - rsync 3.4.1 (inclus dans le Flatpak) : GPL-3.0-or-later
 - GNOME Platform 51 (runtime Flatpak, non inclus) : licences propres, voir Flathub
-- Marques « Mr-Aurevo-X » et noms d'apps : non couverts par la GPL (TRADEMARK.md)
+- Marques « Mr-Aurevo » et noms d'apps : non couverts par la GPL (TRADEMARK.md)
